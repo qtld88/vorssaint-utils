@@ -1264,7 +1264,7 @@ private final class ScreenshotOverlayView: NSView {
         let width = min(screenCaptureOptions == nil ? 680 : 620,
                         max(280, bounds.width - 32))
         let height: CGFloat = screenCaptureOptions != nil
-            ? (screenCaptureOptions?.showsCaptureMenu == false ? 82 : 146)
+            ? (screenCaptureOptions?.showsCaptureMenu == false ? 92 : 156)
             : 72
         guideHost.frame = CGRect(x: bounds.midX - width / 2,
                                  y: bounds.maxY - height - 32,
@@ -2137,9 +2137,8 @@ private struct UnifiedCaptureGuideContent: View {
             Text(subtitle)
                 .font(.system(size: 10.5, weight: .medium))
                 .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .truncationMode(.tail)
-                .minimumScaleFactor(0.85)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
                 .help(options.selectedTool == .text ? l10n.s.ocrCaption
                       : options.selectedTool == .qr ? l10n.s.qrScanCaption
                       : subtitle)
@@ -2166,11 +2165,12 @@ private struct UnifiedCaptureGuideContent: View {
             }
         }
         .padding(.horizontal, 10)
-        .frame(height: 30)
+        .padding(.vertical, 2)
+        .frame(minHeight: 30)
         .background(CaptureChromeBackdrop(material: .ultraThinMaterial,
-                                          shape: Capsule(style: .continuous)))
+                                          shape: RoundedRectangle(cornerRadius: 15, style: .continuous)))
         .overlay {
-            Capsule(style: .continuous)
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.10), lineWidth: 1)
         }
         .shadow(color: .black.opacity(0.16), radius: 10, y: 4)

@@ -148,6 +148,9 @@ final class ScreenshotSelectionController {
     /// Where the Control-slowed pointer is, in global AppKit coordinates,
     /// while the mouse is decoupled from it; nil at normal speed.
     private var slowPointerLocation: CGPoint?
+    /// Several overlays can receive the same hover event; each event moves
+    /// the slowed pointer once.
+    private var lastSlowedEventTime: TimeInterval?
 
     /// The last confirmed region, per display, so R repeats it instantly.
     private static var lastRegion: (displayID: CGDirectDisplayID, viewRect: CGRect)?
@@ -634,6 +637,8 @@ final class ScreenshotSelectionController {
             stopSlowPointer()
             return nil
         }
+        if let location = slowPointerLocation, lastSlowedEventTime == event.timestamp { return location }
+        lastSlowedEventTime = event.timestamp
         guard let location = slowPointerLocation else {
             // The event that starts slow mode already moved the pointer at
             // full speed; slowing begins with the next one.

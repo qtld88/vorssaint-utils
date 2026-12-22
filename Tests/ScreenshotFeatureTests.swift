@@ -3862,6 +3862,43 @@ enum ScreenshotFeatureTests {
         suite.expect(slowScreens[0].insetBy(dx: -0.001, dy: -0.001).contains(edge)
                 && edge.x == 0,
                "the slowed pointer stops at the edge when no display lies beyond it")
+        let white: UInt32 = 0xFFFF_FFFF
+        let blue: UInt32 = 0x3366_CCFF
+        let nearBlue: UInt32 = 0x3669_CFFF
+        func monotoneImage(_ painted: [(Int, Int, UInt32)]) -> [UInt32] {
+            var pixels = [UInt32](repeating: white, count: 8 * 6)
+            for (x, y, color) in painted { pixels[y * 8 + x] = color }
+            return pixels
+        }
+        let block = [(1, 1, blue), (2, 1, blue), (3, 1, blue),
+                     (1, 2, blue), (2, 2, blue), (3, 2, blue)]
+        suite.expect(ScreenshotSupport.monotoneRegion(
+            pixels: monotoneImage(block), width: 8, height: 6,
+            seed: (x: 2, y: 2), tolerance: 0)
+                == CGRect(x: 1, y: 1, width: 3, height: 2),
+               "Tab selects the bounds of the uniform area under the pointer")
+        suite.expect(ScreenshotSupport.monotoneRegion(
+            pixels: monotoneImage(block + [(4, 3, blue)]), width: 8, height: 6,
+            seed: (x: 1, y: 1), tolerance: 0)
+                == CGRect(x: 1, y: 1, width: 3, height: 2),
+               "a same-colored pixel touching only a corner stays outside the area")
+        let shaded = block + [(4, 1, nearBlue), (4, 2, nearBlue)]
+        suite.expect(ScreenshotSupport.monotoneRegion(
+            pixels: monotoneImage(shaded), width: 8, height: 6,
+            seed: (x: 2, y: 2), tolerance: ScreenshotSupport.monotoneTolerance)
+                == CGRect(x: 1, y: 1, width: 4, height: 2)
+                && ScreenshotSupport.monotoneRegion(
+                    pixels: monotoneImage(shaded), width: 8, height: 6,
+                    seed: (x: 2, y: 2), tolerance: 0)
+                == CGRect(x: 1, y: 1, width: 3, height: 2),
+               "the default tolerance absorbs faint shading that an exact match would cut off")
+        suite.expect(ScreenshotSupport.monotoneRegion(
+            pixels: monotoneImage([(5, 4, blue)]), width: 8, height: 6,
+            seed: (x: 5, y: 4), tolerance: 0) == nil
+                && ScreenshotSupport.monotoneRegion(
+                    pixels: monotoneImage(block), width: 8, height: 6,
+                    seed: (x: 8, y: 0), tolerance: 0) == nil,
+               "a lone pixel or a point off the image selects nothing")
 
         suite.expect(Defaults.registeredDefaults[DefaultsKey.screenshotFreeze] as? Bool == true,
                "the screen freezes during selection by default")

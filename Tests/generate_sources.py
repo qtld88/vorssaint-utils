@@ -3305,7 +3305,8 @@ def main():
                         "    private func positionPanel(").replace("private func", "func", 1)
           + "}\nextension PointerDisplayLookupContract.Chooser {\n"
           + "".join(declaration(selection, prefix).replace("private func", "func", 1)
-                    for prefix in ["    private func nudgePointer(", "    private func panelUnderMouse()"])
+                    for prefix in ["    private func nudgePointer(", "    private func warpPointer(",
+                                   "    private func panelUnderMouse()"])
           + "}\nextension PointerDisplayLookupContract.Dock {\n"
           + declaration(dock, "    func endWindowDrag(")
           + "}\n")

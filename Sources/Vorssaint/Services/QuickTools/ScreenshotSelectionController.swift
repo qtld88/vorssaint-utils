@@ -625,10 +625,12 @@ final class ScreenshotSelectionController {
     /// The mouse is decoupled from the pointer so that macOS stops moving it,
     /// and each event's delta moves it by hand instead. Returns the slowed
     /// global location, or nil when the pointer moves at normal speed. The
-    /// modifier is read from the mouse event itself, which carries it even
-    /// while another app is active.
+    /// modifier is read from both the event and the global keyboard state,
+    /// since a hover event can arrive without it while another app is active.
     fileprivate func slowPointer(for event: NSEvent) -> CGPoint? {
-        guard acceptsCaptureInput, event.modifierFlags.contains(.control) else {
+        let controlHeld = event.modifierFlags.contains(.control)
+            || NSEvent.modifierFlags.contains(.control)
+        guard acceptsCaptureInput, controlHeld else {
             stopSlowPointer()
             return nil
         }
@@ -2134,8 +2136,8 @@ private struct CaptureGuideView: View {
                 Text(subtitle)
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.85)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
             }
             Spacer(minLength: 8)
             HStack(spacing: 7) {

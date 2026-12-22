@@ -402,7 +402,7 @@ final class ScreenshotSelectionController {
     /// Live selection stays transparent, but the loupe still needs source
     /// pixels. Capture them once after the overlays exist; ScreenCaptureKit
     /// excludes this app's own panels, so the screen itself remains live.
-    private func loadLiveLoupeImages(then completion: (() -> Void)? = nil) {
+    private func loadLiveLoupeImages() {
         let generation = sourceGeneration
         let hideWindows = hideVorssaintWindows
         let excludedIDs = captureExcludedWindowIDs
@@ -415,7 +415,6 @@ final class ScreenshotSelectionController {
             for panel in self.panels {
                 panel.overlayView.updateLoupeImage(images[panel.displayID])
             }
-            completion?()
         }
     }
 
@@ -699,8 +698,21 @@ final class ScreenshotSelectionController {
               !panels.contains(where: { $0.overlayView.isDragging }),
               let panel = panelUnderMouse() else { return }
         guard let image = panel.frozenImage ?? panel.overlayView.loupeImage else {
-            if loadingSnapshot {
-                loadLiveLoupeImages { [weak self] in self?.selectMonotoneArea(loadingSnapshot: false) }
+            guard loadingSnapshot else { return }
+            // Same snapshot the live loupe takes, kept for the loupe too.
+            let generation = sourceGeneration
+            let hideWindows = hideVorssaintWindows
+            let excludedIDs = captureExcludedWindowIDs
+            Task { @MainActor [weak self] in
+                let images = await ScreenshotCaptureEngine.captureAllDisplays(
+                    includePointer: false,
+                    hideVorssaintWindows: hideWindows,
+                    protectedWindowIDs: excludedIDs)
+                guard let self, !self.finished, self.sourceGeneration == generation else { return }
+                for panel in self.panels {
+                    panel.overlayView.updateLoupeImage(images[panel.displayID])
+                }
+                self.selectMonotoneArea(loadingSnapshot: false)
             }
             return
         }

@@ -2757,6 +2757,9 @@ def main():
           + "static func isNudgeKey(_ event: NSEvent) -> Bool { false }\n"
           + "func toggleScrollingCapture() {}\nfunc toggleLoupe() {}\nfunc copyLoupeColor() {}\n"
           + "func nudgePointer(keyCode: Int, fast: Bool) {}\nfunc attach() { installKeyMonitor() }\n"
+          + "func stopSlowPointer() {}\n"
+          + 'func selectMonotoneArea() { actions.append("monotone") }\n'
+          + 'func confirmRegion(_ rect: CGRect, on panel: ScreenshotOverlayPanel) { actions.append("region") }\n'
           + declaration(selection, "    private static func isRepeatRegionKey(")
           + declaration(selection, "    private static func matchesShortcutKey(")
           + declaration(selection, "    private func confirmSelectionWithKeyboard()")

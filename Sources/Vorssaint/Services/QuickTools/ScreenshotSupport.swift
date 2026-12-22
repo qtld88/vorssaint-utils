@@ -2467,6 +2467,8 @@ enum ScreenshotSupport {
         }
         return CGPoint(x: min(max(target.x, frame.minX), frame.maxX - 1),
                        y: min(max(target.y, frame.minY + 1), frame.maxY))
+    }
+
     /// How far, per 8-bit channel, a pixel may stray from the one under the
     /// pointer and still belong to the same flat area: enough for faint
     /// gradients and compression noise, short of a visible edge.

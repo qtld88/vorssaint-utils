@@ -448,7 +448,7 @@ final class ScreenshotSelectionController {
                 self.finish(.cancelled)
             case kVK_Return, kVK_ANSI_KeypadEnter:
                 self.confirmSelectionWithKeyboard()
-            case kVK_Tab where event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty:
+            case kVK_Tab where !inNotch && event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty:
                 self.selectMonotoneArea()
             case kVK_Space:
                 if let panel = self.panelUnderMouse(), panel.overlayView.isDragging {

@@ -2041,6 +2041,7 @@ private struct CaptureGuideView: View {
                 }
                 CaptureKeyHint(key: loupeEnabled ? "Z on" : "Z",
                                icon: "plus.magnifyingglass")
+                CaptureKeyHint(key: "⌃", icon: "tortoise")
                 if loupeEnabled {
                     CaptureKeyHint(key: "C", icon: "doc.on.doc")
                 }
@@ -2139,6 +2140,7 @@ private struct UnifiedCaptureGuideContent: View {
                 }
                 CaptureKeyHint(key: loupeEnabled ? "Z on" : "Z",
                                icon: "plus.magnifyingglass")
+                CaptureKeyHint(key: "⌃", icon: "tortoise")
                 if loupeEnabled {
                     CaptureKeyHint(key: "C", icon: "doc.on.doc")
                 }

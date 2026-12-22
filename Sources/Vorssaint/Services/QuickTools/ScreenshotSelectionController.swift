@@ -2129,8 +2129,9 @@ private struct UnifiedCaptureGuideContent: View {
             Text(subtitle)
                 .font(.system(size: 10.5, weight: .medium))
                 .foregroundStyle(.secondary)
-                .lineLimit(2)
-                .minimumScaleFactor(0.8)
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .minimumScaleFactor(0.85)
                 .help(options.selectedTool == .text ? l10n.s.ocrCaption
                       : options.selectedTool == .qr ? l10n.s.qrScanCaption
                       : subtitle)

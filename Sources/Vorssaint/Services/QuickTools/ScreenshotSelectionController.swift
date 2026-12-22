@@ -2156,8 +2156,8 @@ private struct UnifiedCaptureGuideContent: View {
                 }
             }
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 2)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
         .frame(minHeight: 30)
         .background(CaptureChromeBackdrop(material: .ultraThinMaterial,
                                           shape: RoundedRectangle(cornerRadius: 15, style: .continuous)))
